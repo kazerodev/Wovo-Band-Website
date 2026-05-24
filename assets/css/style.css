@@ -261,6 +261,11 @@ nav{
   box-shadow:0 28px 60px rgba(0,0,0,.65),0 6px 18px rgba(0,0,0,.4);
   transform:translateY(-4px);
 }
+.app-note{
+  font-size:.73rem;color:var(--muted);
+  margin-top:1.2rem;text-align:center;line-height:1.6;
+}
+.app-note a{color:var(--pri);}
 .prod-gallery{
   display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
   margin-top:1.5rem;
