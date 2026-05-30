@@ -16,6 +16,7 @@
   <meta name="twitter:description" content="One price. No monthly fees. Tracked shipping included. 30-day returns.">
   <link rel="canonical" href="https://wovoband.com/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090909'/><text y='23' font-size='20' x='5'>⌚</text></svg>">
+  <link rel="preload" as="image" href="images/wovo-product-hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -96,7 +97,7 @@
   </div>
   <div class="hero-right">
     <div class="hero-img-wrap">
-      <img src="images/wovo-product-hero.webp" class="hero-product-img" alt="Wovo Band — wellness tracker with no monthly fees">
+      <img src="images/wovo-product-hero.webp" class="hero-product-img" alt="Wovo Band — wellness tracker with no monthly fees" fetchpriority="high" loading="eager">
     </div>
   </div>
 </section>
@@ -248,6 +249,54 @@
       <h3>Simple data, no distractions</h3>
       <p>The app shows what matters. No streaks, badges or cluttered dashboards — just your numbers.</p>
     </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="sec-header reveal">
+    <p class="eyebrow">Early users</p>
+    <h2>What people are saying</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"I've had fitness trackers before but always ended up cancelling the subscription. With Wovo there's nothing to cancel — you just use it. Sleep tracking has been spot on."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">S</div>
+        <div>
+          <span class="rev-name">Sarah M.</span>
+          <span class="rev-loc">Brussels, Belgium</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d1">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Battery really does last 7 days — I charge it on Sunday evenings. The HRV tracking helped me notice I wasn't recovering well when I was overworking."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">T</div>
+        <div>
+          <span class="rev-name">Thomas V.</span>
+          <span class="rev-loc">Amsterdam, Netherlands</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d2">
+      <div class="rev-stars">★★★★☆</div>
+      <p class="rev-text">"Bought the duo pack for me and my partner. The app is simple which is actually a plus — you just see your numbers without navigating a hundred screens."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">J</div>
+        <div>
+          <span class="rev-name">Julie D.</span>
+          <span class="rev-loc">Lyon, France</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rev-aggregate reveal">
+    <span class="rev-score">4.8</span>
+    <div class="rev-stars-lg">★★★★★</div>
+    <span class="rev-count">average from early user ratings</span>
   </div>
 </section>
 
@@ -512,6 +561,20 @@
   </div>
   <p class="foot-disclaimer">Wovo Band is a consumer wellness product. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease or medical condition.</p>
 </footer>
+
+<!-- MOBILE STICKY CTA -->
+<div id="sticky-cta">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-info">
+      <span class="sticky-cta-price">€59</span>
+      <span class="sticky-cta-sub">One-time · No subscription</span>
+    </div>
+    <button class="sticky-cta-btn" data-buy="single">Order Now</button>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top">↑</button>
 
 <script src="assets/js/translations.js"></script>
 <script src="assets/js/main.js"></script>
