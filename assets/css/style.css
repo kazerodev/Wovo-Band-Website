@@ -37,6 +37,15 @@ img{max-width:100%;display:block;}
 button{font-family:inherit;}
 
 /* Keyframes */
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+@keyframes pulse-live{
+  0%{box-shadow:0 0 0 0 rgba(74,222,128,.5);}
+  70%{box-shadow:0 0 0 8px rgba(74,222,128,0);}
+  100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}
+}
 @keyframes glow-btn{
   0%,100%{box-shadow:0 0 24px rgba(45,212,191,.3),0 4px 24px rgba(0,0,0,.4);}
   50%{box-shadow:0 0 48px rgba(45,212,191,.55),0 4px 24px rgba(0,0,0,.4);}
@@ -155,6 +164,7 @@ nav{
   position:relative;
   width:min(420px,90%);
   display:flex;align-items:center;justify-content:center;
+  animation:float 7s ease-in-out infinite;
 }
 .hero-product-img{
   position:relative;z-index:2;
@@ -575,6 +585,87 @@ footer{
   max-width:640px;line-height:1.6;
 }
 
+/* Reviews */
+#reviews{padding:100px 6%;background:var(--bg2);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.review-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.8rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:border-color .2s,transform .2s;
+}
+.review-card:hover{border-color:var(--aborder);transform:translateY(-3px);}
+.rev-stars{color:#FBBF24;font-size:.95rem;letter-spacing:.06em;}
+.rev-text{
+  font-size:.87rem;color:var(--muted2);line-height:1.76;
+  flex:1;font-style:italic;
+}
+.rev-author{display:flex;align-items:center;gap:.75rem;}
+.rev-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--pri-dim);border:1px solid var(--aborder);
+  color:var(--pri);font-size:.85rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.rev-name{display:block;font-size:.84rem;font-weight:600;color:var(--text);}
+.rev-loc{display:block;font-size:.73rem;color:var(--muted);}
+.rev-aggregate{
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+  margin-top:2.5rem;
+}
+.rev-score{font-size:2.2rem;font-weight:900;color:var(--text);}
+.rev-stars-lg{color:#FBBF24;font-size:1.2rem;letter-spacing:.06em;}
+.rev-count{font-size:.84rem;color:var(--muted2);}
+
+/* Sticky mobile CTA */
+#sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:rgba(8,8,16,.96);
+  border-top:1px solid var(--aborder);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:12px 5%;
+  transform:translateY(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:none;
+}
+#sticky-cta.visible{transform:translateY(0);}
+.sticky-cta-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;max-width:520px;margin:0 auto;
+}
+.sticky-cta-price{
+  font-size:1.35rem;font-weight:900;color:var(--text);line-height:1;
+}
+.sticky-cta-sub{
+  display:block;font-size:.7rem;color:var(--muted);margin-top:2px;
+}
+.sticky-cta-btn{
+  background:var(--grad);color:#fff;
+  border:none;border-radius:100px;
+  padding:12px 26px;font-size:.88rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+  font-family:inherit;
+  transition:transform .18s,box-shadow .18s;
+}
+.sticky-cta-btn:hover{transform:scale(1.03);box-shadow:0 0 24px rgba(45,212,191,.35);}
+
+/* Back to top */
+#back-top{
+  position:fixed;bottom:24px;right:24px;z-index:299;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted2);font-size:1.1rem;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,border-color .2s,color .2s;
+  pointer-events:none;
+  font-family:inherit;
+}
+#back-top.visible{opacity:1;transform:translateY(0);pointer-events:all;}
+#back-top:hover{border-color:var(--aborder);color:var(--pri);}
+
 /* Responsive 920px */
 @media(max-width:920px){
   #hero{grid-template-columns:1fr;padding:50px 6% 40px;min-height:unset;}
@@ -603,6 +694,7 @@ footer{
   .ret-ico{display:none;}
   .how-grid{grid-template-columns:1fr;}
   .how-grid::before{display:none;}
+  .reviews-grid{grid-template-columns:1fr 1fr;}
 }
 
 /* Responsive 600px */
@@ -618,4 +710,7 @@ footer{
   .benefits-grid{grid-template-columns:1fr;}
   .benefit-item{padding:1.5rem 0;}
   .ship-grid{grid-template-columns:1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  #sticky-cta{display:block;}
+  #back-top{bottom:80px;}
 }

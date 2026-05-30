@@ -116,6 +116,39 @@
     });
   }
 
+  /* ── Mobile sticky CTA ─────────────────────── */
+  function initStickyCta() {
+    const bar = document.getElementById('sticky-cta');
+    const pricing = document.getElementById('pricing');
+    if (!bar) return;
+
+    function check() {
+      const scrollY = window.scrollY;
+      const pricingInView = pricing && pricing.getBoundingClientRect().top < window.innerHeight * 0.85;
+      if (scrollY > 420 && !pricingInView) {
+        bar.classList.add('visible');
+      } else {
+        bar.classList.remove('visible');
+      }
+    }
+
+    window.addEventListener('scroll', check, { passive: true });
+  }
+
+  /* ── Back to top ───────────────────────────── */
+  function initBackTop() {
+    const btn = document.getElementById('back-top');
+    if (!btn) return;
+
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > 600);
+    }, { passive: true });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   /* ── Init ──────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', () => {
     applyLang(detectLang());
@@ -130,5 +163,7 @@
     initScrollLinks();
     initBuyButtons();
     initGallery();
+    initStickyCta();
+    initBackTop();
   });
 })();
